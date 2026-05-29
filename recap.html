@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Year in Review — My Portfolio</title>
+<link rel="icon" type="image/jpg" href="rom.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --surface: #13131a; --card: #1a1a24;
+    --border: rgba(255,255,255,0.07); --accent: #c8f545;
+    --text: #f0f0f0; --muted: #888;
+    --font-display: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-display); min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .nav-logo { font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-family: var(--font-mono); letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--text); }
+
+  .page-hero {
+    padding: 10rem 2.5rem 4rem; background: var(--surface);
+    border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .page-hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,245,69,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(200,245,69,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .page-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+  .page-title { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; }
+  .page-sub { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; max-width: 500px; line-height: 1.6; }
+
+  .year-section { padding: 5rem 2.5rem; }
+
+  /* BIG STATS */
+  .stats-bar {
+    background: var(--accent); padding: 3rem 2.5rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 2rem;
+  }
+  .stat-num { font-size: 3rem; font-weight: 800; color: #0a0a0f; line-height: 1; letter-spacing: -0.03em; }
+  .stat-label { font-family: var(--font-mono); font-size: 0.7rem; color: rgba(10,10,15,0.55); letter-spacing: 0.08em; margin-top: 0.4rem; }
+
+  /* TIMELINE */
+  .timeline-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 2rem; }
+  .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .timeline-item {
+    display: grid; grid-template-columns: 120px 1px 1fr;
+    gap: 0 2rem; padding-bottom: 2.5rem; align-items: start;
+  }
+  .timeline-date { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.08em; padding-top: 0.2rem; text-align: right; }
+  .timeline-line { background: var(--border); position: relative; }
+  .timeline-dot {
+    width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
+    position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+  }
+  .timeline-content { padding-bottom: 0; }
+  .timeline-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .timeline-desc { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+
+  /* HIGHLIGHTS */
+  .highlights-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.5rem; margin-top: 4rem; }
+  .highlights-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px; background: var(--border);
+  }
+  .highlight-card { background: var(--surface); padding: 2rem; }
+  .hl-icon { font-size: 1.25rem; margin-bottom: 0.75rem; }
+  .hl-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .hl-desc { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+
+  /* REFLECTION */
+  .reflection { margin-top: 4rem; background: var(--surface); border-left: 3px solid var(--accent); padding: 2.5rem 2rem; }
+  .reflection-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 1rem; }
+  .reflection-text { font-size: 1.05rem; line-height: 1.7; color: var(--text); max-width: 700px; }
+
+  footer {
+    padding: 3rem 2.5rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    margin-top: 5rem;
+  }
+  .footer-back { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .footer-back:hover { color: var(--accent); }
+  .footer-copy { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- === CHANGE YOUR NAME IN THE NAV LOGO BELOW === -->
+  <a class="nav-logo" href="index.html">YourName</a>
+  <div class="nav-links">
+    <a href="subjects.html">Subjects</a>
+    <a href="projects.html">Projects</a>
+    <a href="recap.html" class="active">Recap</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-label">// 03 — Looking Back</div>
+  <h1 class="page-title">Year in<br>Review</h1>
+  <!-- === EDIT THIS SUBTITLE === -->
+  <p class="page-sub">2024–2025 was a big year. Here's a look at the moments, milestones, and memories that made it.</p>
+</div>
+
+
+<!-- =====================================================
+     STATS BAR — Edit the numbers and labels below.
+     ===================================================== -->
+<div class="stats-bar">
+  <div>
+    <div class="stat-num">8</div>
+    <div class="stat-label">Subjects Taken</div>
+  </div>
+  <div>
+    <div class="stat-num">5</div>
+    <div class="stat-label">Projects Completed</div>
+  </div>
+  <div>
+    <div class="stat-num">3</div>
+    <div class="stat-label">New Skills Learned</div>
+  </div>
+  <div>
+    <div class="stat-num">2nd</div>
+    <div class="stat-label">Place, Science Fair</div>
+  </div>
+  <div>
+    <div class="stat-num">1</div>
+    <div class="stat-label">Year to Remember</div>
+  </div>
+</div>
+<!-- END STATS BAR -->
+
+
+<div class="year-section">
+
+  <!-- =====================================================
+       TIMELINE — Edit month, title, and description.
+       To add more entries, copy a .timeline-item block.
+       ===================================================== -->
+  <div class="timeline-title">Month by Month</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">SEP 2024</div>
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-name">School Year Begins</div>
+        <div class="timeline-desc">Started 10th grade. Set goals to improve in math and get more involved in extracurriculars. Joined the school coding club.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">OCT 2024</div>
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-name">Science Fair Kickoff</div>
+        <div class="timeline-desc">Chose my science fair topic — water filtration. Started background research and ordered materials for the experiment.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">NOV 2024</div>
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-name">Math Olympiad Tryouts</div>
+        <div class="timeline-desc">Made the school math olympiad team. Began weekly practice sessions with the team after school.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">JAN 2025</div>
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-name">Science Fair Presentation</div>
+        <div class="timeline-desc">Presented my water filtration project to the judges. Placed 2nd in the school and got to move on to the district fair.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">FEB 2025</div>
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-name">Writing Contest</div>
+        <div class="timeline-desc">Submitted my short story to the school writing contest. Received an honorable mention — my first recognition for creative writing.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">MAR 2025</div>
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-name">Regional Math Olympiad</div>
+        <div class="timeline-desc">Competed at the regional level. Finished in the top 20% — proud of the result and learned a ton from the experience.</div>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">MAY 2025</div>
+      <div class="timeline-line"><div class="timeline-dot"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-name">End of Year</div>
+        <div class="timeline-desc">Wrapped up the school year, submitted my art portfolio, and finished strong in all subjects. Ready for what's next.</div>
+      </div>
+    </div>
+
+  </div>
+  <!-- END TIMELINE -->
+
+
+  <!-- =====================================================
+       HIGHLIGHTS — Edit icon, title, and description.
+       To add more cards, copy a .highlight-card block.
+       ===================================================== -->
+  <div class="highlights-title">Year Highlights</div>
+  <div class="highlights-grid">
+
+    <div class="highlight-card">
+      <div class="hl-icon">🏆</div>
+      <div class="hl-title">Science Fair — 2nd Place</div>
+      <div class="hl-desc">Six weeks of research and lab work paid off. Placed 2nd in school and represented at the district level.</div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hl-icon">✍️</div>
+      <div class="hl-title">Writing Honorable Mention</div>
+      <div class="hl-desc">My short story got recognized in the school writing contest — first time I've entered and first time I've won anything for writing.</div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hl-icon">📐</div>
+      <div class="hl-title">Math Olympiad Top 20%</div>
+      <div class="hl-desc">Competed at the regional math olympiad and finished in the top 20% of participants across the county.</div>
+    </div>
+
+    <div class="highlight-card">
+      <div class="hl-icon">💻</div>
+      <div class="hl-title">Started Learning to Code</div>
+      <div class="hl-desc">Joined the coding club and taught myself HTML, CSS, and Python basics. Even built this portfolio website.</div>
+    </div>
+
+  </div>
+  <!-- END HIGHLIGHTS -->
+
+
+  <!-- =====================================================
+       REFLECTION — Edit this paragraph to be in your own words.
+       ===================================================== -->
+  <div class="reflection">
+    <div class="reflection-label">// My Reflection</div>
+    <p class="reflection-text">
+      This year taught me that showing up consistently is more powerful than talent alone. Whether it was weekly math practice, iterating on my science experiment, or revising my story draft after draft — the work that compounded quietly ended up being the work I'm most proud of. Next year, I want to go deeper: take on harder problems, build bigger projects, and get even more comfortable being outside my comfort zone.
+    </p>
+  </div>
+  <!-- END REFLECTION -->
+
+</div>
+
+<footer>
+  <a class="footer-back" href="index.html">← Back to Home</a>
+  <div class="footer-copy">© 2025 · Built with ̶m̶y̶ ̶e̶p̶i̶c̶ ̶c̶o̶d̶i̶n̶g̶ ̶s̶k̶i̶l̶l̶s AI</div>
+</footer>
+
+</body>
+</html>

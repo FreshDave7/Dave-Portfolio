@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Portfolio</title>
+<link rel="icon" type="image/jpg" href="rom.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --surface: #13131a; --card: #1a1a24;
+    --border: rgba(255,255,255,0.07); --accent: #c8f545; --accent2: #7b61ff;
+    --text: #f0f0f0; --muted: #888;
+    --font-display: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-display); min-height: 100vh; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .nav-logo { font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-family: var(--font-mono); letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 2.5rem 4rem; position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    pointer-events: none;
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,245,69,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,245,69,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: -20%; right: -10%; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(123,97,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .hero-name { font-size: clamp(3rem, 9vw, 7rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .hero-name span { color: var(--accent); }
+  .hero-sub { font-family: var(--font-mono); font-size: 0.9rem; color: var(--muted); max-width: 420px; line-height: 1.6; }
+  .hero-meta { margin-top: 2.5rem; display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+  .hero-btn {
+    background: var(--accent); color: #0a0a0f;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
+    padding: 0.7rem 1.6rem; border: none; cursor: pointer;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    text-decoration: none; display: inline-block;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+    .hero-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+    .hero-btn-ghost {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); font-family: var(--font-display); font-weight: 700;
+      font-size: 0.85rem; padding: 0.7rem 1.6rem; cursor: pointer;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      text-decoration: none; display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+  }
+  .hero-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-year { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.12em; }
+
+  /* QUICK LINKS */
+  .quick-links {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: var(--border);
+  }
+  .quick-card {
+    background: var(--surface); padding: 2.5rem 2rem;
+    text-decoration: none; color: var(--text);
+    transition: background 0.2s; display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .quick-card:hover { background: var(--card); }
+  .quick-card:hover .qc-arrow { color: var(--accent); transform: translateX(4px); }
+  .qc-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.12em; }
+  .qc-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+  .qc-desc { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+  .qc-arrow { font-size: 1.1rem; color: var(--muted); transition: color 0.2s, transform 0.2s; margin-top: auto; padding-top: 1rem; }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 2.5rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  /* === CHANGE YOUR NAME BELOW === */
+  .footer-name::after { content: "David Bota"; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.05em; }
+  .footer-copy { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- === CHANGE YOUR NAME IN THE NAV LOGO BELOW === -->
+  <a class="nav-logo" href="index.html">DB - Portfolio</a>
+  <div class="nav-links">
+    <a href="subjects.html">Subjects</a>
+    <a href="projects.html">Projects</a>
+    <a href="recap.html">Recap</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <!-- === EDIT YOUR INTRO BELOW === -->
+  <div class="hero-tag">// 2025–2026 · Sophomore Year Portfolio</div>
+  <h1 class="hero-name">Hey, I'm<br><span>David.</span></h1>
+  <p class="hero-sub">A curious student passionate about learning, growing, and having fun. This is a snapshot of my year — all my endeavors outlined and a recap of the skills I picked up along the way.</p>
+  <div class="hero-meta">
+    <a class="hero-btn" href="about.html">About me →</a>
+    <span class="hero-year">2025–2026 Academic Year</span>
+  </div>
+</section>
+
+<!-- QUICK LINKS TO OTHER PAGES -->
+<div class="quick-links">
+  <a class="quick-card" href="subjects.html">
+    <div class="qc-label">// 01</div>
+    <div class="qc-title">Subjects</div>
+    <div class="qc-desc">What classes I took and my experience in each.</div>
+    <div class="qc-arrow">→</div>
+  </a>
+  <a class="quick-card" href="projects.html">
+    <div class="qc-label">// 02</div>
+    <div class="qc-title">Projects</div>
+    <div class="qc-desc">The work I'm proud of — built, researched, and presented.</div>
+    <div class="qc-arrow">→</div>
+  </a>
+  <a class="quick-card" href="recap.html">
+    <div class="qc-label">// 03</div>
+    <div class="qc-title">Recap - The Year in Review</div>
+    <div class="qc-desc">A look back at highlights, stats, and memories from the year.</div>
+    <div class="qc-arrow">→</div>
+  </a>
+</div>
+
+<footer>
+  <div class="footer-name"></div>
+  <div class="footer-copy">© 2026 · Built with ̶m̶y̶ ̶e̶p̶i̶c̶ ̶c̶o̶d̶i̶n̶g̶ ̶s̶k̶i̶l̶l̶s AI</div>
+</footer>
+
+</body>
+</html>

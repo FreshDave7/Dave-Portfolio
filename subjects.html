@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Subjects — My Portfolio</title>
+<link rel="icon" type="image/jpg" href="rom.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --surface: #13131a; --card: #1a1a24;
+    --border: rgba(255,255,255,0.07); --accent: #c8f545;
+    --text: #f0f0f0; --muted: #888;
+    --font-display: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-display); min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .nav-logo { font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-family: var(--font-mono); letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--text); }
+
+  .page-hero {
+    padding: 10rem 2.5rem 4rem; background: var(--surface);
+    border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .page-hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,245,69,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(200,245,69,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .page-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+  .page-title { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; }
+  .page-sub { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; max-width: 500px; line-height: 1.6; }
+
+  .skills-section { padding: 5rem 2.5rem; }
+
+  /* SKILL CARDS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px; background: var(--border);
+    margin-bottom: 5rem;
+  }
+  .skill-card {
+    background: var(--surface); padding: 2rem;
+    transition: background 0.2s; position: relative; overflow: hidden;
+  }
+  .skill-card:hover { background: var(--card); }
+  .skill-num {
+    position: absolute; top: 1rem; right: 1.25rem;
+    font-family: var(--font-mono); font-size: 0.65rem; color: rgba(255,255,255,0.08); letter-spacing: 0.05em;
+  }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 1rem; display: block; }
+  .skill-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .skill-desc { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.6; }
+  .skill-bar-wrap { margin-top: 1.25rem; background: rgba(255,255,255,0.05); height: 2px; }
+  .skill-bar { height: 100%; background: var(--accent); transition: width 1.2s cubic-bezier(0.22,1,0.36,1); }
+  .skill-pct { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); margin-top: 0.4rem; }
+
+  /* SUBJECT LIST */
+  .subjects-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .subjects-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .subject-row {
+    background: var(--bg); padding: 1.25rem 2rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    font-family: var(--font-mono); font-size: 0.85rem;
+  }
+  .subject-name { font-weight: 400; color: var(--text); }
+  .subject-grade {
+    font-size: 0.75rem; padding: 0.2rem 0.6rem;
+    background: rgba(200,245,69,0.08); color: var(--accent); letter-spacing: 0.05em;
+  }
+
+  footer {
+    padding: 3rem 2.5rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    margin-top: 5rem;
+  }
+  .footer-back { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .footer-back:hover { color: var(--accent); }
+  .footer-copy { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- === CHANGE YOUR NAME IN THE NAV LOGO BELOW === -->
+  <a class="nav-logo" href="index.html">YourName</a>
+  <div class="nav-links">
+    <a href="subjects.html" class="active">Subjects</a>
+    <a href="projects.html">Projects</a>
+    <a href="recap.html">Recap</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-label">// 01 — What I Learned</div>
+  <h1 class="page-title">Subjects I took<br>Up This Year</h1>
+  <!-- === EDIT THIS SUBTITLE === -->
+  <p class="page-sub">From notes to tests to classes in general — here's how each subject went.</p>
+</div>
+
+<div class="skills-section">
+
+  <!-- =====================================================
+       SKILL CARDS — Edit name, description, and pct (0-100)
+       To add more cards, copy a .skill-card block.
+       ===================================================== -->
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <span class="skill-num">01</span>
+      <span class="skill-icon">◈</span>
+      <div class="skill-name">Math</div>
+      <div class="skill-desc">Algebra, functions, and intro to calculus. Competed in a regional problem-solving tournament.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width: 80%;"></div></div>
+      <div class="skill-pct">80%</div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-num">02</span>
+      <span class="skill-icon">⬡</span>
+      <div class="skill-name">Science</div>
+      <div class="skill-desc">Biology and chemistry with hands-on lab work. Built a water filtration model for the science fair.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width: 70%;"></div></div>
+      <div class="skill-pct">70%</div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-num">03</span>
+      <span class="skill-icon">◉</span>
+      <div class="skill-name">Coding</div>
+      <div class="skill-desc">Learned HTML, CSS, and Python basics. Built small projects and automated a few boring tasks.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width: 65%;"></div></div>
+      <div class="skill-pct">65%</div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-num">04</span>
+      <span class="skill-icon">◫</span>
+      <div class="skill-name">Design</div>
+      <div class="skill-desc">Explored Canva and Figma for school projects. Developed an eye for layout and visual hierarchy.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width: 60%;"></div></div>
+      <div class="skill-pct">60%</div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-num">05</span>
+      <span class="skill-icon">◻</span>
+      <div class="skill-name">Writing</div>
+      <div class="skill-desc">Wrote essays, short stories, and a research paper. Won an honorable mention in the school writing contest.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width: 85%;"></div></div>
+      <div class="skill-pct">85%</div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-num">06</span>
+      <span class="skill-icon">◷</span>
+      <div class="skill-name">Public Speaking</div>
+      <div class="skill-desc">Presented to class and at a school assembly. Got a lot more comfortable speaking in front of people.</div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width: 55%;"></div></div>
+      <div class="skill-pct">55%</div>
+    </div>
+
+  </div>
+  <!-- END SKILL CARDS -->
+
+
+  <!-- =====================================================
+       SUBJECTS LIST — Edit name and grade/status label.
+       To add more rows, copy a .subject-row block.
+       ===================================================== -->
+  <div class="subjects-title">Subjects This Year</div>
+  <div class="subjects-list">
+    <div class="subject-row"><span class="subject-name">Mathematics</span><span class="subject-grade">A*</span></div>
+    <div class="subject-row"><span class="subject-name">Coordinated Sciences</span><span class="subject-grade">A*</span></div>
+    <div class="subject-row"><span class="subject-name">Chemistry</span><span class="subject-grade">A*</span></div>
+    <div class="subject-row"><span class="subject-name">First Language English</span><span class="subject-grade">A*</span></div>
+    <div class="subject-row"><span class="subject-name">Computer Science</span><span class="subject-grade">A*</span></div>
+    <div class="subject-row"><span class="subject-name">Global Perspectives</span><span class="subject-grade">A*</span></div>
+    <div class="subject-row"><span class="subject-name">Physical Education</span><span class="subject-grade">A*</span></div>
+  </div>
+  <!-- END SUBJECTS LIST -->
+
+</div>
+
+<footer>
+  <a class="footer-back" href="index.html">← Back to Home</a>
+  <div class="footer-copy">© 2025 · Built with ̶m̶y̶ ̶e̶p̶i̶c̶ ̶c̶o̶d̶i̶n̶g̶ ̶s̶k̶i̶l̶l̶s AI</div>
+</footer>
+
+</body>
+</html>

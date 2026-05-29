@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>About Me — My Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --surface: #13131a; --card: #1a1a24;
+    --border: rgba(255,255,255,0.07); --accent: #c8f545;
+    --text: #f0f0f0; --muted: #888;
+    --font-display: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-display); min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .nav-logo { font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-family: var(--font-mono); letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--text); }
+
+  .page-hero {
+    padding: 10rem 2.5rem 4rem; background: var(--surface);
+    border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .page-hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,245,69,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(200,245,69,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .page-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 0.75rem; position: relative; }
+  .page-title { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; position: relative; }
+  .page-sub { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; max-width: 500px; line-height: 1.6; position: relative; }
+
+  .about-section { padding: 5rem 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+
+  /* BIO BLOCK */
+  .bio-block {}
+  .block-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .bio-text { font-size: 1rem; line-height: 1.8; color: var(--text); margin-bottom: 1rem; }
+  .bio-text + .bio-text { color: var(--muted); font-size: 0.9rem; }
+  
+  /* BIO PHOTOS*/
+  .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 2rem;
+  }
+  .photo-grid img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: filter 0.3s;
+  }
+  .photo-grid img:hover { filter: grayscale(0%); }
+  
+  /* INFO LIST */
+  .info-block {}
+  .info-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); margin-bottom: 3rem; }
+  .info-row {
+    background: var(--surface); padding: 1rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  }
+  .info-key { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+  .info-val { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text); font-weight: 400; text-align: right; }
+
+  /* INTERESTS */
+  .interests-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .interests-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .interest-tag {
+    font-family: var(--font-mono); font-size: 0.75rem;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.9rem; letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .interest-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* GOALS */
+  .goals-section { padding: 0 2.5rem 5rem; }
+  .goals-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 1.5rem; }
+  .goals-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .goals-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .goal-row {
+    background: var(--bg); padding: 1.5rem 2rem;
+    display: grid; grid-template-columns: 40px 1fr; gap: 1.5rem; align-items: start;
+  }
+  .goal-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); padding-top: 0.15rem; }
+  .goal-text { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  .goal-text strong { color: var(--text); font-weight: 400; font-family: var(--font-display); font-size: 0.9rem; display: block; margin-bottom: 0.25rem; }
+
+  /* QUOTE */
+  .quote-block {
+    margin: 0 2.5rem 5rem;
+    background: var(--surface); border-left: 3px solid var(--accent);
+    padding: 2.5rem 2rem;
+  }
+  .quote-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 1rem; }
+  .quote-text { font-size: 1.1rem; line-height: 1.7; color: var(--text); max-width: 650px; }
+
+  footer {
+    padding: 3rem 2.5rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-back { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .footer-back:hover { color: var(--accent); }
+  .footer-copy { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+
+  @media (max-width: 700px) {
+    .about-section { grid-template-columns: 1fr; gap: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- === CHANGE YOUR NAME IN THE NAV LOGO BELOW === -->
+  <a class="nav-logo" href="index.html">DB - Portfolio</a>
+  <div class="nav-links">
+    <a href="subjects.html">Subjects</a>
+    <a href="projects.html">Projects</a>
+    <a href="recap.html">Recap</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-label">// 00 — Who I Am</div>
+  <h1 class="page-title">About<br>Me</h1>
+  <!-- === EDIT THIS SUBTITLE === -->
+  <p class="page-sub">A little peek at my life outside the classroom.</p>
+</div>
+
+<div class="about-section">
+
+  <!-- =====================================================
+       BIO — Edit these paragraphs to describe yourself.
+       ===================================================== -->
+  <div class="bio-block">
+    <div class="block-label">// My Story</div>
+    <p class="bio-text">
+      Hey, I'm David — a sophomore with a lot of curiosity and not enough hours in the day. I'm really interested in science and sports, and I love the satisfaction of having gotten a difficult topic mastered.
+    </p>
+    <p class="bio-text">
+      Outside of school, you'll find me reading, playing basketball, or gaming. I believe that the best learning happens when you're genuinely interested in what you're doing, and I try to follow that belief in all my work.
+    </p>
+    <!-- PHOTOS -->
+    <div class="photo-grid">
+      <img src="photo1.jpg" alt="Description of photo">
+      <img src="photo2.jpg" alt="Description of photo">
+      <img src="photo3.jpg" alt="Description of photo">
+    </div>
+  </div>
+  <!-- END BIO -->
+
+
+  <div class="info-block">
+
+    <!-- =====================================================
+         PERSONAL INFO TABLE — Edit the values on the right.
+         To add more rows, copy an .info-row block.
+         ===================================================== -->
+    <div class="block-label">// Quick Facts</div>
+    <div class="info-list">
+      <div class="info-row">
+        <span class="info-key">Name</span>
+        <span class="info-val">David Bota</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Year</span>
+        <span class="info-val">Sophomore (iGCSE2)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">School</span>
+        <span class="info-val">SIS @Da Nang</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Location</span>
+        <span class="info-val">Da Nang, Vietnam</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Place of Birth</span>
+        <span class="info-val">Baia Mare, Romania</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Favourite Subject</span>
+        <span class="info-val">Sciences</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Ambition</span>
+        <span class="info-val">To be a pro basketball player</span>
+      </div>
+      <div class="info-row">
+        <span class="info-key">Fun Fact</span>
+        <span class="info-val">I've been to ten different schools in three different countries.</span>
+      </div>
+    </div>
+    <!-- END INFO TABLE -->
+
+
+    <!-- =====================================================
+         INTERESTS — Edit or add interest tags below.
+         ===================================================== -->
+    <div class="interests-label">// Interests</div>
+    <div class="interests-grid">
+      <span class="interest-tag">Science</span>
+      <span class="interest-tag">Mathematics</span>
+      <span class="interest-tag">Sports and Exercise</span>
+      <span class="interest-tag">Reading</span>
+      <span class="interest-tag">Doodling</span>
+      <span class="interest-tag">Laughing with friends</span>
+      <span class="interest-tag">Music</span>
+    </div>
+    <!-- END INTERESTS -->
+
+  </div>
+</div>
+
+
+<!-- =====================================================
+     GOALS — Edit the title and description of each goal.
+     To add more, copy a .goal-row block.
+     ===================================================== -->
+<div class="goals-section">
+  <div class="goals-label">// Looking Ahead</div>
+  <div class="goals-title">My Goals</div>
+  <div class="goals-list">
+
+    <div class="goal-row">
+      <div class="goal-num">01</div>
+      <div class="goal-text">
+        <strong>Exercising</strong>
+        I want to build muscle and athletisism so I can be the best basketball player I can be. Right now, I'm focusing on getting my first dunk.
+      </div>
+    </div>
+
+    <div class="goal-row">
+      <div class="goal-num">02</div>
+      <div class="goal-text">
+        <strong>Top iGCSE Grades</strong>
+        After having taken the 2-year iGCSE course, I want to get full A* grades on all my exams. I know I am capable of it, and I am confident in this goal.
+      </div>
+    </div>
+
+    <div class="goal-row">
+      <div class="goal-num">03</div>
+      <div class="goal-text">
+        <strong>College Scholarships</strong>
+        I wnt to go to a great university and have the college experience without paying too much money.
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- END GOALS -->
+
+
+<!-- =====================================================
+     QUOTE — Add a quote that means something to you.
+     ===================================================== -->
+<div class="quote-block">
+  <div class="quote-label">// A Quote I Live By</div>
+  <p class="quote-text">
+    "Add a quote that resonates with you here — something that captures how you approach school, life, or the future."
+  </p>
+</div>
+<!-- END QUOTE -->
+
+<footer>
+  <a class="footer-back" href="index.html">← Back to Home</a>
+  <div class="footer-copy">© 2026 · Built with ̶m̶y̶ ̶e̶p̶i̶c̶ ̶c̶o̶d̶i̶n̶g̶ ̶s̶k̶i̶l̶l̶s AI</div>
+</footer>
+
+</body>
+</html>

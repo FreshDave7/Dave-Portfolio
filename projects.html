@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Projects — My Portfolio</title>
+<link rel="icon" type="image/jpg" href="rom.png">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0f; --surface: #13131a; --card: #1a1a24;
+    --border: rgba(255,255,255,0.07); --accent: #c8f545;
+    --text: #f0f0f0; --muted: #888;
+    --font-display: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-display); min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(10,10,15,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 60px;
+  }
+  .nav-logo { font-size: 1rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-family: var(--font-mono); letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--text); }
+
+  .page-hero {
+    padding: 10rem 2.5rem 4rem; background: var(--surface);
+    border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+  }
+  .page-hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,245,69,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(200,245,69,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .page-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 0.75rem; }
+  .page-title { font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; }
+  .page-sub { font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; max-width: 500px; line-height: 1.6; }
+
+  .projects-section { padding: 5rem 2.5rem; }
+
+  /* FEATURED PROJECT */
+  .featured-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .featured-card {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 3rem; margin-bottom: 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+  }
+  .featured-num { font-family: var(--font-mono); font-size: 4rem; font-weight: 800; color: rgba(200,245,69,0.08); line-height: 1; margin-bottom: 1rem; }
+  .featured-name { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .featured-desc { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); line-height: 1.7; }
+  .featured-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .tag {
+    font-family: var(--font-mono); font-size: 0.65rem;
+    background: rgba(200,245,69,0.08); color: var(--accent);
+    padding: 0.25rem 0.6rem; letter-spacing: 0.05em;
+  }
+  .featured-meta { display: flex; flex-direction: column; gap: 1.5rem; }
+  .meta-item-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .meta-item-val { font-size: 0.9rem; font-weight: 700; }
+
+  /* PROJECT LIST */
+  .projects-list-label { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .projects-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+  .project-row {
+    background: var(--bg);
+    display: grid; grid-template-columns: 60px 1fr auto;
+    align-items: center; gap: 1.5rem; padding: 1.75rem 2rem;
+    transition: background 0.2s;
+  }
+  .project-row:hover { background: var(--card); }
+  .project-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; }
+  .project-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .project-desc { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .project-arrow { font-size: 1.2rem; color: var(--muted); transition: transform 0.2s, color 0.2s; }
+  .project-row:hover .project-arrow { transform: translateX(4px); color: var(--accent); }
+
+  footer {
+    padding: 3rem 2.5rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    margin-top: 5rem;
+  }
+  .footer-back { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .footer-back:hover { color: var(--accent); }
+  .footer-copy { font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
+
+  @media (max-width: 700px) {
+    .featured-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <!-- === CHANGE YOUR NAME IN THE NAV LOGO BELOW === -->
+  <a class="nav-logo" href="index.html">DB - Projects</a>
+  <div class="nav-links">
+    <a href="subjects.html">Subjects</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="recap.html">Recap</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-label">// 02 — What I Built</div>
+  <h1 class="page-title">Projects &<br>Work</h1>
+  <!-- === EDIT THIS SUBTITLE === -->
+  <p class="page-sub">A collection of things I made, researched, and presented throughout the school year.</p>
+</div>
+
+<div class="projects-section">
+
+  <!-- =====================================================
+       FEATURED PROJECT — Edit the details below.
+       This is your #1 highlight project shown big at the top.
+       ===================================================== -->
+  <div class="featured-label">// Featured Project</div>
+  <div class="featured-card">
+    <div>
+      <div class="featured-num">01</div>
+      <div class="featured-name">Science Fair Project</div>
+      <div class="featured-desc">
+        Built a working water filtration model to demonstrate osmosis and the science of clean water access. Researched water pollution data from local rivers and designed a multi-stage filter using sand, gravel, and activated charcoal. Presented findings to a panel of judges and answered questions about methodology and real-world applications.
+      </div>
+      <div class="featured-tags">
+        <span class="tag">Biology</span>
+        <span class="tag">Research</span>
+        <span class="tag">Lab Work</span>
+        <span class="tag">Presentation</span>
+      </div>
+    </div>
+    <div class="featured-meta">
+      <div>
+        <div class="meta-item-label">SUBJECT</div>
+        <div class="meta-item-val">Biology / Science</div>
+      </div>
+      <div>
+        <div class="meta-item-label">OUTCOME</div>
+        <div class="meta-item-val">2nd Place, School Science Fair</div>
+      </div>
+      <div>
+        <div class="meta-item-label">TIMELINE</div>
+        <div class="meta-item-val">6 weeks</div>
+      </div>
+      <div>
+        <div class="meta-item-label">SKILLS USED</div>
+        <div class="meta-item-val">Research, Lab Skills, Public Speaking</div>
+      </div>
+    </div>
+  </div>
+  <!-- END FEATURED PROJECT -->
+
+
+  <!-- =====================================================
+       OTHER PROJECTS — Edit name, description, and tags.
+       To add more rows, copy a .project-row block.
+       ===================================================== -->
+  <div class="projects-list-label">Other Projects</div>
+  <div class="projects-list">
+
+    <div class="project-row">
+      <div class="project-num">02</div>
+      <div>
+        <div class="project-name">History Presentation</div>
+        <div class="project-desc">Deep dive into WWII timelines — researched primary sources, built a slide deck, and presented to the class with a Q&A.</div>
+        <div class="project-tags">
+          <span class="tag">History</span>
+          <span class="tag">Research</span>
+          <span class="tag">Slides</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-num">03</div>
+      <div>
+        <div class="project-name">Art Portfolio</div>
+        <div class="project-desc">A curated collection of digital and traditional illustrations created throughout the year for Art class.</div>
+        <div class="project-tags">
+          <span class="tag">Procreate</span>
+          <span class="tag">Design</span>
+          <span class="tag">Art</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-num">04</div>
+      <div>
+        <div class="project-name">Math Olympiad Prep</div>
+        <div class="project-desc">Competed in the regional math olympiad — practiced weekly with the school team and placed in the top 20% of the county.</div>
+        <div class="project-tags">
+          <span class="tag">Math</span>
+          <span class="tag">Competition</span>
+          <span class="tag">Problem-Solving</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-num">05</div>
+      <div>
+        <div class="project-name">English Short Story</div>
+        <div class="project-desc">Wrote and revised a 3,000-word short story for English class. Received an honorable mention in the school writing contest.</div>
+        <div class="project-tags">
+          <span class="tag">Writing</span>
+          <span class="tag">Creative</span>
+          <span class="tag">English</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+  </div>
+  <!-- END OTHER PROJECTS -->
+
+</div>
+
+<footer>
+  <a class="footer-back" href="index.html">← Back to Home</a>
+  <div class="footer-copy">© 2025 · Built with ̶m̶y̶ ̶e̶p̶i̶c̶ ̶c̶o̶d̶i̶n̶g̶ ̶s̶k̶i̶l̶l̶s AI</div>
+</footer>
+
+</body>
+</html>
